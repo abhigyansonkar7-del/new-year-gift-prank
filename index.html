@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Happy New Year!</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --gold: #ffd166;
+        --pink: #ff6b9d;
+        --ink: #fff8e7;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.15), transparent 25rem),
+          radial-gradient(circle at 80% 70%, rgba(255, 107, 157, 0.18), transparent 28rem),
+          linear-gradient(135deg, #170f38 0%, #4b1942 55%, #06141f 100%);
+      }
+
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .star {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: white;
+        box-shadow: 0 0 12px white;
+        animation: twinkle 1.8s ease-in-out infinite alternate;
+      }
+
+      main {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 24px;
+        text-align: center;
+      }
+
+      .card {
+        width: min(720px, 100%);
+        padding: clamp(28px, 6vw, 64px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 32px;
+        background: rgba(8, 7, 29, 0.48);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(16px);
+      }
+
+      .gift {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 20px;
+        filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.3));
+        animation: float 2.4s ease-in-out infinite;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(42px, 10vw, 84px);
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+        background: linear-gradient(100deg, #fff 10%, var(--gold) 48%, var(--pink) 92%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      p {
+        margin: 20px auto 28px;
+        max-width: 520px;
+        font-size: clamp(18px, 3vw, 24px);
+        line-height: 1.5;
+        color: rgba(255, 248, 231, 0.88);
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      #openGift {
+        min-width: 230px;
+        padding: 18px 26px;
+        color: #26130d;
+        background: linear-gradient(135deg, #ffe08a, #ff8aae);
+        box-shadow: 0 12px 35px rgba(255, 107, 157, 0.28);
+        transition: transform 150ms ease, box-shadow 150ms ease;
+      }
+
+      #openGift:hover { transform: translateY(-3px) scale(1.02); }
+      #openGift:active { transform: translateY(1px) scale(0.98); }
+
+      #mute {
+        position: fixed;
+        z-index: 5;
+        top: 18px;
+        right: 18px;
+        display: none;
+        padding: 12px 16px;
+        color: white;
+        background: rgba(8, 7, 29, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(10px);
+      }
+
+      #mute.visible { display: block; }
+
+      .confetti {
+        position: fixed;
+        z-index: 1;
+        top: -20px;
+        width: 10px;
+        height: 18px;
+        border-radius: 3px;
+        animation: fall var(--speed) linear forwards;
+      }
+
+      @keyframes float {
+        50% { transform: translateY(-12px) rotate(3deg); }
+      }
+
+      @keyframes twinkle {
+        from { opacity: 0.25; transform: scale(0.7); }
+        to { opacity: 1; transform: scale(1.35); }
+      }
+
+      @keyframes fall {
+        to { transform: translate3d(var(--drift), 110vh, 0) rotate(720deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .gift, .star { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <button id="mute" type="button" aria-label="Mute gift sound">Mute sound</button>
+
+    <main>
+      <section class="card">
+        <svg class="gift" viewBox="0 0 200 200" role="img" aria-label="A wrapped gift">
+          <rect x="34" y="78" width="132" height="92" rx="12" fill="#ff6b9d"/>
+          <rect x="24" y="58" width="152" height="34" rx="9" fill="#ffd166"/>
+          <rect x="91" y="58" width="18" height="112" fill="#fff1ad"/>
+          <path d="M100 62C73 57 64 36 79 28c14-8 25 11 21 34Zm0 0c27-5 36-26 21-34-14-8-25 11-21 34Z" fill="#ffd166" stroke="#fff1ad" stroke-width="5"/>
+        </svg>
+
+        <h1>Happy New Year!</h1>
+        <p id="message">Here’s to another year of laughs, good stories, and excellent memories.</p>
+        <button id="openGift" type="button">Open your gift</button>
+      </section>
+    </main>
+
+    <script>
+      const stars = document.getElementById("stars");
+      const openGift = document.getElementById("openGift");
+      const mute = document.getElementById("mute");
+      const message = document.getElementById("message");
+      const moan = new Audio("moan.mp3");
+      moan.loop = true;
+      moan.preload = "auto";
+      moan.volume = 1;
+      let audioContext;
+      let master;
+      let moanSource;
+
+      for (let i = 0; i < 55; i++) {
+        const star = document.createElement("i");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.animationDelay = `${Math.random() * 2}s`;
+        stars.appendChild(star);
+      }
+
+      function setupAudio() {
+        audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+        master ??= audioContext.createGain();
+        master.gain.setValueAtTime(1, audioContext.currentTime);
+        master.connect(audioContext.destination);
+        if (!moanSource) {
+          moanSource = audioContext.createMediaElementSource(moan);
+          moanSource.connect(master);
+        }
+      }
+
+      function launchConfetti() {
+        const colors = ["#ffd166", "#ff6b9d", "#7bdff2", "#b8f2e6", "#ffffff"];
+        for (let i = 0; i < 100; i++) {
+          const piece = document.createElement("i");
+          piece.className = "confetti";
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 300}px`);
+          piece.style.setProperty("--speed", `${2 + Math.random() * 3}s`);
+          piece.style.animationDelay = `${Math.random() * 0.7}s`;
+          document.body.appendChild(piece);
+          piece.addEventListener("animationend", () => piece.remove());
+        }
+      }
+
+      openGift.addEventListener("click", async () => {
+        setupAudio();
+        await audioContext.resume();
+        await moan.play();
+        openGift.textContent = "Surprise!";
+        openGift.disabled = true;
+        mute.classList.add("visible");
+        message.textContent = "May 2027 bring you exactly the right amount of chaos… and maybe a little less of this sound.";
+        launchConfetti();
+      });
+
+      mute.addEventListener("click", () => {
+        moan.pause();
+        moan.currentTime = 0;
+        if (master) master.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.03);
+        mute.textContent = "Sound muted";
+        mute.disabled = true;
+      });
+
+      window.addEventListener("pagehide", () => {
+        if (audioContext) audioContext.close();
+      });
+    </script>
+  </body>
+</html>
